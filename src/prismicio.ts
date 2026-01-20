@@ -29,10 +29,12 @@ const routes: Route[] = [
 export function createClient(config: ClientConfig = {}) {
   const client = baseCreateClient(sm.apiEndpoint || repositoryName, {
     routes,
-    fetchOptions:
-      process.env.NODE_ENV === "production"
-        ? { next: { tags: ["prismic"] }, cache: "force-cache" }
-        : { next: { revalidate: 5 } },
+    // Use standard fetch options
+    fetchOptions: {
+      // For production, use longer cache
+      cache: process.env.NODE_ENV === "production" ? "force-cache" : "no-store",
+      // Add any standard fetch options here if needed
+    },
     ...config,
   });
 
